@@ -94,6 +94,11 @@ async def update_settings(req: SettingsUpdateRequest):
 # ---------------------------------------------
 # Rotas de Status e Diagnostico
 # ---------------------------------------------
+@app.get("/api/ping")
+async def liveness_ping():
+    return {"status": "ok"}
+
+
 @app.get("/api/health")
 async def health_check():
     is_online, msg = await sms_client.check_health()

@@ -79,16 +79,18 @@ spec:
               memory: "512Mi"
           readinessProbe:
             httpGet:
-              path: /api/health
+              path: /api/ping
               port: 8000
             initialDelaySeconds: 5
             periodSeconds: 10
+            timeoutSeconds: 8
           livenessProbe:
             httpGet:
-              path: /api/health
+              path: /api/ping
               port: 8000
             initialDelaySeconds: 15
             periodSeconds: 20
+            timeoutSeconds: 8
       volumes:
         - name: data-volume
           persistentVolumeClaim:

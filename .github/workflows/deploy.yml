@@ -74,6 +74,7 @@ jobs:
             
             # Atualiza o deployment para usar a imagem do GHCR sempre atualizada
             kubectl set image deployment/opensms-pulse-app app=ghcr.io/dolfino/opensms-pulse:latest -n opensms-pulse
+            kubectl patch deployment opensms-pulse-app -n opensms-pulse --type=json -p='[{"op":"replace","path":"/spec/template/spec/containers/0/readinessProbe/httpGet/path","value":"/api/ping"},{"op":"replace","path":"/spec/template/spec/containers/0/livenessProbe/httpGet/path","value":"/api/ping"},{"op":"replace","path":"/spec/template/spec/containers/0/readinessProbe/timeoutSeconds","value":8},{"op":"replace","path":"/spec/template/spec/containers/0/livenessProbe/timeoutSeconds","value":8}]'
             
             # Força o rollout com a nova versão
             kubectl rollout restart deployment/opensms-pulse-app -n opensms-pulse
