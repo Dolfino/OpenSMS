@@ -57,8 +57,8 @@ spec:
     spec:
       containers:
         - name: app
-          image: ghcr.io/dolfino/opensms-pulse:latest
-          imagePullPolicy: Always
+          image: ghcr.io/dolfino/opensms-pulse@sha256:b27741c87a64bf5b0cf59d9d1924830ce98be77bf538ea60ff8203697528eb6f
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000
               name: http

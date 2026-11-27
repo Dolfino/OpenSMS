@@ -44,6 +44,7 @@ jobs:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           tags: |
             type=raw,value=latest
+            type=raw,value=${{ github.sha }}
             type=sha,format=short
 
       - name: 🔨 Build and push Docker image
@@ -73,12 +74,10 @@ jobs:
             echo "==> Iniciando atualização no K3s..."
             
             # Atualiza o deployment para usar a imagem do GHCR sempre atualizada
-            kubectl set image deployment/opensms-pulse-app app=ghcr.io/dolfino/opensms-pulse:latest -n opensms-pulse
+            kubectl set image deployment/opensms-pulse-app app=ghcr.io/dolfino/opensms-pulse:${{ github.sha }} -n opensms-pulse
             kubectl patch deployment opensms-pulse-app -n opensms-pulse --type=json -p='[{"op":"replace","path":"/spec/template/spec/containers/0/readinessProbe/httpGet/path","value":"/api/ping"},{"op":"replace","path":"/spec/template/spec/containers/0/livenessProbe/httpGet/path","value":"/api/ping"},{"op":"replace","path":"/spec/template/spec/containers/0/readinessProbe/timeoutSeconds","value":8},{"op":"replace","path":"/spec/template/spec/containers/0/livenessProbe/timeoutSeconds","value":8}]'
             
             # Força o rollout com a nova versão
-            kubectl rollout restart deployment/opensms-pulse-app -n opensms-pulse
-            
             # Aguarda o rollout completar sem downtime
             kubectl rollout status deployment/opensms-pulse-app -n opensms-pulse --timeout=90s
             
